@@ -1,7 +1,8 @@
 /* davidwon.org project pages: scroll-driven exploded view of a project's CAD.
    Two presets: 'balancer' (3-RRS ball balancer) and 'arm' (6-DOF arm). The preset comes from the mount's
    data-model attribute, else window.DW_EXPLODE_MODEL, else the page URL (/robot-arm -> arm).
-   Mounts into window.DW_EXPLODE_MOUNT (default '#dw-explode'), or after the page's first section.
+   Mounts into window.DW_EXPLODE_MOUNT (default '#dw-explode'), or after the page's first content section
+   (before it when the preset sets first: true).
    Needs three.js r128 + GLTFLoader (loaded on demand) and the preset's .glb next to this script. */
 (function () {
   var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
@@ -45,6 +46,7 @@
     arm: {
       model: 'arm_explode.glb',
       title: 'Inside the 6-DOF arm',
+      first: true,
       legs: null,
       move: {
         hand:         { v: [0, 0.12, -0.17],    at: 0.00 },
@@ -93,9 +95,11 @@
     MOVE = P.move; LABELS = P.labels; LEGS = P.legs;
     MODEL_URL = window.DW_EXPLODE_MODEL_URL || DIR + P.model;
     if (!host) {
-      var first = document.querySelector('section.page-section');
+      // Only content sections count (a 404 page has just the footer's), and P.first puts the view above them.
+      if (document.body.id === 'not-found') return;
+      var first = document.querySelector('#sections > section.page-section, main section.page-section');
       if (!first) return;
-      host = document.createElement('div'); first.parentNode.insertBefore(host, first.nextSibling);
+      host = document.createElement('div'); first.parentNode.insertBefore(host, P.first ? first : first.nextSibling);
     }
     if (host.querySelector('.dwx-pin')) return;
     var probe = document.createElement('canvas');
