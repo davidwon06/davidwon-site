@@ -274,7 +274,7 @@
       tip.children[0].textContent = it.k; tip.children[1].textContent = it.t;
       tip.children[2].textContent = hovered === 'bal'
         ? (view === 'bal' ? 'Steer the ball, click to open ↗' : it.c)
-        : (view === 'arm' ? 'Live IK on J1–J3, build in progress' : 'Click to explore');
+        : (view === 'arm' ? 'This sim runs live IK on J1–J3' : 'Click to explore');
       // Keep the card inside the hero (no sideways scroll at the right edge).
       var tw = tip.offsetWidth, x = r.left - hr.left + (tipPt.x + 1) / 2 * r.width - tw * 0.12;
       tip.style.left = Math.max(12, Math.min(hr.width - tw - 12, x)) + 'px';
@@ -344,7 +344,7 @@
 
       if (view === 'arm') {
         ro.innerHTML = 'J1 base     ' + padi(q[0] * D) + '°\nJ2 shoulder ' + padi(q[1] * D) + '°\nJ3 elbow    ' + padi(q[2] * D) + '°\n' +
-          (err > 3 ? '<b>out of reach</b>' : 'tip error ' + err.toFixed(1) + ' mm') + '\nJ4–J6 in progress';
+          (err > 3 ? '<b>out of reach</b>' : 'tip error ' + err.toFixed(1) + ' mm') + '\nsim: IK on J1–J3';
       } else {
         var e = Math.hypot(b.x - sp.x, b.y - sp.y) * 1000;
         ro.innerHTML = 'plate tilt x ' + pad(Math.atan(s.x) * D) + '°\nplate tilt z ' + pad(Math.atan(s.y) * D) + '°\nball error  ' + pad(e) + ' mm\n' +
