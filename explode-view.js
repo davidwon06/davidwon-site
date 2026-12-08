@@ -46,7 +46,6 @@
     arm: {
       model: 'arm_explode.glb',
       title: 'Inside the 6-DOF arm',
-      first: true,
       legs: null,
       move: {
         hand:         { v: [0, 0.12, -0.17],    at: 0.00 },
